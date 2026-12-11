@@ -312,7 +312,7 @@
     gap: 16px 20px;
     margin-top: 20px;
   }
-  @media (max-width: 900px) {
+  @media screen and (max-width: 900px) {
     .form-grid { grid-template-columns: repeat(2, 1fr); }
   }
   .f-item label {
@@ -347,6 +347,36 @@
   }
   .f-item select.dd.dd-good { background-color: var(--good-bg); color: var(--good); border-color: var(--good); }
   .f-item select.dd.dd-bad { background-color: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+  /* خانات الموقع اللي فيها قائمة اختيارات: سهم صغير + قائمة بنعملها إحنا (datalist مش بتفتح لو الملف على الجهاز) */
+  .br-page .f-item input.br-dd-in {
+    padding-left: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%235B6664' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 10px center;
+    cursor: pointer;
+  }
+  .br-page .f-item.br-dd-host { position: relative; }
+  .br-dd {
+    display: none;
+    position: absolute;
+    z-index: 60;
+    top: calc(100% + 4px);
+    right: 0;
+    left: 0;
+    max-height: 230px;
+    overflow-y: auto;
+    padding: 4px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 7px;
+    box-shadow: 0 10px 24px rgba(15,26,44,.14);
+  }
+  .br-dd.open { display: block; }
+  .br-dd-op { display: flex; align-items: baseline; gap: 7px; padding: 7px 10px; border-radius: 5px; font-size: 13.5px; color: var(--ink); cursor: pointer; }
+  .br-dd-op b { font-weight: 700; color: var(--navy); }
+  .br-dd-op span { color: var(--ink-soft); font-size: 12.5px; }
+  .br-dd-op:hover, .br-dd-op.on { background: var(--row-alt); }
+  .br-dd-empty { padding: 8px 10px; color: var(--ink-soft); font-size: 12.5px; }
 
   .f-item.wide { grid-column: span 2; }
   .f-item.full { grid-column: 1 / -1; }
@@ -499,7 +529,7 @@
     align-items: start;
   }
   .two-col > div { min-width: 0; }
-  @media (max-width: 1000px) { .two-col { grid-template-columns: 1fr; } }
+  @media screen and (max-width: 1000px) { .two-col { grid-template-columns: 1fr; } }
 
   .badge {
     display: inline-block;
@@ -545,12 +575,12 @@
   /* ============ RESPONSIVE ============ */
 
   /* Tablet: tighten spacing, 2-col form grid already handled at 900px above */
-  @media (max-width: 1000px) {
+  @media screen and (max-width: 1000px) {
     .main { padding: 24px 20px 50px 20px; }
   }
 
   /* Mobile: collapse sidebar into a slide-in drawer */
-  @media (max-width: 780px) {
+  @media screen and (max-width: 780px) {
     .mobile-topbar { display: flex; }
 
     .app { flex-direction: column; }
@@ -606,7 +636,7 @@
     table.data-tbl th, table.data-tbl td { padding: 7px 8px; }
   }
 
-  @media (max-width: 420px) {
+  @media screen and (max-width: 420px) {
     .brand-name { font-size: 14px; }
     select.big-select { font-size: 13.5px; }
   }
@@ -650,7 +680,7 @@
   .fab-save:hover { background: var(--navy-soft); }
   .fab-save.fab-hidden { transform: translateX(-50%) translateY(120%); opacity: 0; pointer-events: none; }
   .fab-save .fab-icon { font-size: 16px; }
-  @media (max-width: 700px) {
+  @media screen and (max-width: 700px) {
     table.pm-tbl { font-size: 10px; }
     table.pm-tbl th { font-size: 9px; padding: 5px 2px; }
     .fab-save { padding: 11px 22px; font-size: 13px; bottom: 16px; }
@@ -669,7 +699,7 @@
   .br-page .br-invalid { border-color: var(--bad) !important; background-color: var(--bad-bg) !important; }
   .br-errors { margin-top: 18px; padding: 12px 16px; border: 1.5px solid var(--bad); border-radius: 8px; background: var(--bad-bg); color: var(--bad); font-size: 13.5px; font-weight: 600; }
   .br-errors ul { margin: 6px 0 0 0; padding-right: 20px; }
-  @media (max-width: 780px) { .br-page table.data-tbl { min-width: 0; } }
+  @media screen and (max-width: 780px) { .br-page table.data-tbl { min-width: 0; } }
 
   /* ===== توقيع العميل (اختياري) ===== */
   .br-sign-modes { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -705,14 +735,14 @@
   table.cr-tbl th { background: var(--navy); color: #EAF1F0; font-size: 11.5px; line-height: 1.35; vertical-align: middle; }
   table.cr-tbl td:first-child, table.cr-tbl tfoot td { font-weight: 700; background: var(--amber-soft); }
   table.cr-tbl .cr-name { width: 9%; }
-  @media (max-width: 780px) { .cr-page .filter-item input[type=date], .cr-page .filter-item select.dd { width: 100%; } }
-  @page cr-landscape { size: A4 landscape; margin: 10mm; }
+  @media screen and (max-width: 780px) { .cr-page .filter-item input[type=date], .cr-page .filter-item select.dd { width: 100%; } }
   @media print {
-    .cr-page { page: cr-landscape; }
+    .cr-page .page-head { display: none; }
     .cr-wrap { overflow: visible; }
     table.cr-tbl { min-width: 0; font-size: 10px; }
     table.cr-tbl th { font-size: 9px; background: #E5E5E5; color: #000; }
     table.cr-tbl th, table.cr-tbl td { border-color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    table.cr-tbl tr { break-inside: avoid; }
   }
 
   /* ===== تقرير أنواع البلاغات (بياخد فلاتر وأزرار cr-page) ===== */
@@ -753,7 +783,7 @@
   .rl-sign { text-align: center; white-space: nowrap; }
   .rl-sign img { height: 26px; max-width: 64px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 4px; cursor: zoom-in; vertical-align: middle; }
   .rl-sign img:hover { border-color: var(--navy); }
-  @media (max-width: 780px) { .rl-search { max-width: none; } }
+  @media screen and (max-width: 780px) { .rl-search { max-width: none; } }
 
   /* ===== ورقة أمر شغل الطوارئ (FP-36-02) ===== */
   #wo-print { display: none; }
@@ -786,11 +816,20 @@
   #wo-print .wo-sign .wo-line { margin-top: 1mm; }
   #wo-print .wo-line span img { max-height: 10mm; max-width: 100%; vertical-align: bottom; }
   #wo-print .wo-sub { font-size: 9pt; line-height: 1.3; font-weight: 600; }
+  /* خانتين رقم العداد: فاصل بين الرقم والرقم في الطبيعة */
+  #wo-print .wo-meters { padding: 0; }
+  #wo-print .wo-meters > div { padding: 0.8mm 1.5mm; }
+  #wo-print .wo-meters > div + div { border-top: 1px solid #000; }
+  #wo-print .wo-meter2 { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+  #wo-print .wo-meter2 span { font-size: 8pt; }
+  /* توقيع العميل (الرسم) تحت سشن وصف البلاغ */
+  #wo-print .wo-client-sign { display: flex; align-items: center; gap: 3mm; min-height: 18mm; border: 1px solid #000; border-top: none; padding: 1mm 2mm; }
+  #wo-print .wo-client-sign img { max-height: 16mm; max-width: 70mm; vertical-align: middle; }
   /* صفحة مرفق التوقيع (للصور بس) */
   #wo-print .wo-attach { width: 189mm; margin: 0 auto; padding: 0 .5mm; color: #000; background: #fff; font-weight: 600; font-size: 10.5pt; break-before: page; }
   #wo-print .wo-attach-head { margin-bottom: 4mm; border: 1.5px solid #000; padding: 1.5mm 4mm; text-align: center; font-size: 14pt; font-weight: 700; }
   #wo-print .wo-attach-box { border: 1px solid #000; padding: 4mm; text-align: center; }
-  #wo-print .wo-attach-box img { max-width: 120mm; max-height: 95mm; object-fit: contain; }
+  #wo-print .wo-attach-box img { display: block; width: 100%; max-width: 168mm; height: auto; max-height: 168mm; margin: 0 auto; }
   #wo-print .wo-attach-meta { margin-top: 3mm; font-size: 10pt; text-align: right; }
   #wo-print .wo-foot { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1.5px solid #000; margin-top: 4mm; padding-top: 1mm; font-weight: 700; font-size: 9.5pt; }
   #wo-print.wo-measure { display: block; position: absolute; visibility: hidden; top: 0; right: 0; }
@@ -802,9 +841,15 @@
 
   @media print {
     .sidebar, .filter-bar, .no-print, .form-actions { display: none !important; }
-    .main { padding: 0; }
+    /* كل عناصر الشاشة (الشريط العلوي للموبايل والسايدبار والزرار العائم) مش بتتطبع */
+    .mobile-topbar, .sidebar, .sidebar-overlay, .fab-save, .menu-btn { display: none !important; }
+    .main { padding: 0 !important; margin: 0 !important; }
     .panel { border: none; padding: 0; }
     body { background: #fff; }
+    html { background: #fff !important; }
+    /* من غير أي ارتفاع إجباري بيسبّب صفحة فاضية زيادة */
+    html, body { height: auto !important; min-height: 0 !important; }
+    .app { display: block !important; min-height: 0 !important; }
     .page-head { border-bottom: 2px solid #000; margin-bottom: 16px; padding-bottom: 10px; }
     table.data-tbl { min-width: 0; }
     .tbl-wrap { overflow: visible; border: none; }
@@ -952,11 +997,11 @@
         </div>
         <div class="sec-title">الموقع</div>
         <div class="form-grid br-grid6">
-          <div class="f-item"><label>محافظة <span class="br-req">*</span></label><input type="text" id="br-gov" data-req list="br-gov-list" inputmode="numeric" maxlength="2" data-len="2" oninput="brCode(this)" onchange="brPad(this)"><datalist id="br-gov-list"></datalist></div>
-          <div class="f-item"><label>منطقة <span class="br-req">*</span></label><input type="text" id="br-area" data-req list="br-area-list" inputmode="numeric" maxlength="2" data-len="2" oninput="brCode(this)" onchange="brPad(this)"><datalist id="br-area-list"></datalist></div>
-          <div class="f-item"><label>قطاع <span class="br-req">*</span></label><input type="text" id="br-sector" data-req list="br-sector-list" inputmode="numeric" maxlength="2" data-len="2" oninput="brCode(this)" onchange="brPad(this)"><datalist id="br-sector-list"></datalist></div>
-          <div class="f-item"><label>بلوك <span class="br-req">*</span></label><input type="text" id="br-block" data-req list="br-block-list" inputmode="numeric" maxlength="2" data-len="2" oninput="brCode(this)" onchange="brPad(this)"><datalist id="br-block-list"></datalist></div>
-          <div class="f-item"><label>مبنى <span class="br-req">*</span></label><input type="text" id="br-building" data-req list="br-building-list" inputmode="numeric" maxlength="2" data-len="2" oninput="brCode(this)" onchange="brPad(this)"><datalist id="br-building-list"></datalist></div>
+          <div class="f-item"><label>محافظة <span class="br-req">*</span></label><input type="text" class="br-dd-in" id="br-gov" data-req inputmode="numeric" maxlength="2" data-len="2" oninput="brCode(this)" onchange="brPad(this)"><datalist id="br-gov-list"></datalist></div>
+          <div class="f-item"><label>منطقة <span class="br-req">*</span></label><input type="text" class="br-dd-in" id="br-area" data-req inputmode="numeric" maxlength="2" data-len="2" oninput="brCode(this)" onchange="brPad(this)"><datalist id="br-area-list"></datalist></div>
+          <div class="f-item"><label>قطاع <span class="br-req">*</span></label><input type="text" class="br-dd-in" id="br-sector" data-req inputmode="numeric" maxlength="2" data-len="2" oninput="brCode(this)" onchange="brPad(this)"><datalist id="br-sector-list"></datalist></div>
+          <div class="f-item"><label>بلوك <span class="br-req">*</span></label><input type="text" class="br-dd-in" id="br-block" data-req inputmode="numeric" maxlength="2" data-len="2" oninput="brCode(this)" onchange="brPad(this)"><datalist id="br-block-list"></datalist></div>
+          <div class="f-item"><label>مبنى <span class="br-req">*</span></label><input type="text" class="br-dd-in" id="br-building" data-req inputmode="numeric" maxlength="2" data-len="2" oninput="brCode(this)" onchange="brPad(this)"><datalist id="br-building-list"></datalist></div>
           <div class="f-item"><label>شقة <span class="br-req">*</span></label><input type="text" id="br-apt" data-req inputmode="numeric" maxlength="3" data-len="3" oninput="brCode(this)" onchange="brPad(this)"></div>
         </div>
         <div class="form-grid" style="margin-top:16px;">
@@ -1251,7 +1296,11 @@
       <div class="f-item">
         <label>محافظة</label>
         <select class="dd" id="pm-gov" onchange="pmUpdateAreas()">
-<!--PM_GOV_START--><!--PM_GOV_END-->
+<!--PM_GOV_START-->
+          <option value="">اختر...</option>
+          <option value="1">1-القاهرة</option>
+          <option value="11">11-القليوبية</option>
+<!--PM_GOV_END-->
         </select>
       </div>
       <div class="f-item">
@@ -2611,6 +2660,7 @@ function showPage(id){
   window.scrollTo(0,0);
   closeSidebar();
   currentPage = id;
+  setPrintPage(printPageNow());
   updateFabVisibility();
 }
 
@@ -2668,6 +2718,86 @@ function brFillClient(crn){
     else if(old && el.value === old[k]) el.value = '';
   });
   brAuto = {crn, data};
+}
+/* قوائم خانات الموقع: قائمة بنعملها إحنا، لأن datalist الأصلية مش بتفتح لما الملف يفتح من الجهاز (file://) */
+const brDdIds = ['br-gov','br-area','br-sector','br-block','br-building'];
+let brDdReady = false, brDd = {cur:null, idx:-1, guard:{id:'', t:0}};
+function brDdHost(id){ return brEl(id).closest('.f-item'); }
+function brDdOpts(id){
+  const q = brEl(id).value.trim();
+  return [...brEl(id+'-list').options]
+    .map(o => ({v:o.value, t:(o.textContent || '').trim()}))
+    .filter(o => o.v && (!q || o.v.startsWith(q) || (o.t && o.t.includes(q))));
+}
+function brDdClose(){
+  if(!brDd.cur) return;
+  const p = brDdHost(brDd.cur).querySelector('.br-dd');
+  if(p){ p.classList.remove('open'); p.innerHTML = ''; }
+  brEl(brDd.cur).setAttribute('aria-expanded','false');
+  brDd.cur = null; brDd.idx = -1;
+}
+function brDdOpen(id){
+  const host = brDdHost(id), opts = brDdOpts(id);
+  let p = host.querySelector('.br-dd');
+  if(!p){ p = document.createElement('div'); p.className = 'br-dd'; p.setAttribute('role','listbox'); host.appendChild(p); }
+  host.classList.add('br-dd-host');
+  brDd.cur = id; brDd.idx = -1;
+  p.innerHTML = opts.length
+    ? opts.map(o => `<div class="br-dd-op" role="option" data-v="${o.v}"><b>${o.v}</b>${o.t ? `<span>${o.t}</span>` : ''}</div>`).join('')
+    : '<div class="br-dd-empty">مفيش اختيارات هنا — اختار اللي قبله الأول</div>';
+  p.classList.add('open');
+  brEl(id).setAttribute('aria-expanded','true');
+}
+function brDdToggle(id){ if(brDd.cur === id) brDdClose(); else { brDdClose(); brDdOpen(id); } }
+function brDdMove(step){
+  const ops = [...brDdHost(brDd.cur).querySelectorAll('.br-dd-op')];
+  if(!ops.length) return;
+  brDd.idx = (brDd.idx + step + ops.length) % ops.length;
+  ops.forEach((o, i) => o.classList.toggle('on', i === brDd.idx));
+  ops[brDd.idx].scrollIntoView({block:'nearest'});
+}
+function brDdPick(v){
+  if(!brDd.cur) return;
+  const el = brEl(brDd.cur);
+  brDd.guard = {id: brDd.cur, t: Date.now()};
+  el.value = v;
+  brDdClose();
+  brPad(el);
+}
+function brDdInit(){
+  if(brDdReady) return;
+  brDdReady = true;
+  brDdIds.forEach(id => {
+    const el = brEl(id);
+    if(!el) return;
+    el.setAttribute('aria-expanded','false');
+    el.addEventListener('click', () => {
+      if(brDd.guard.id === id && Date.now() - brDd.guard.t < 300) return;
+      brDdToggle(id);
+    });
+    el.addEventListener('input', () => { if(brDd.cur === id) brDdOpen(id); });
+    el.addEventListener('keydown', e => {
+      if(e.key === 'Escape'){ if(brDd.cur){ e.preventDefault(); brDdClose(); } return; }
+      if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+        e.preventDefault();
+        if(brDd.cur !== id) brDdOpen(id); else brDdMove(e.key === 'ArrowDown' ? 1 : -1);
+        return;
+      }
+      if(brDd.cur !== id) return;
+      if(e.key === 'Enter'){
+        const on = brDdHost(id).querySelector('.br-dd-op.on');
+        if(on){ e.preventDefault(); brDdPick(on.dataset.v); }
+      } else if(e.key === 'Tab'){ brDdClose(); }
+    });
+  });
+  /* اختيار بالضغط: mousedown عشان الخانة تفضل مركزة */
+  document.addEventListener('mousedown', e => {
+    if(!brDd.cur) return;
+    const op = e.target.closest && e.target.closest('.br-dd-op');
+    if(op){ e.preventDefault(); brDdPick(op.dataset.v); return; }
+    if(!brDdHost(brDd.cur).contains(e.target)) brDdClose();
+  });
+  window.addEventListener('resize', brDdClose);
 }
 /* تغيير أي كود بيمسح اللي بعده في العنوان */
 function brCode(el){
@@ -2919,6 +3049,7 @@ function brInit(){
   brEl('br-today').textContent = `${p(d.getDate())}-${p(d.getMonth()+1)}-${d.getFullYear()}`;
   for(let i=0;i<3;i++) brAddMaterial();
   brSignInit();
+  brDdInit();
   brRefresh();
 }
 brInit();
@@ -3002,6 +3133,7 @@ function brReset(){
   brEl('br-submit').textContent = 'تسجيل';
   brEl('br-cancel').style.display = 'none';
   brSignClear();
+  brDdClose();
   brToggleMeter(); brToggleOther(); brInit();
 }
 function brOpenNew(){ if(brEditId) brReset(); showPage('report-entry'); }
@@ -3146,10 +3278,10 @@ function woHtml(r){
   }
   const meaning = r.code ? `كود خطأ العداد: ${r.code}${brCodeMeaning[r.code] && brCodeMeaning[r.code] !== r.code ? ' — ' + brCodeMeaning[r.code] : ''}` : '';
   const sign = title => `<div><b>${title} :</b>${line('الاسم','')}${line('التوقيع','')}${line('التاريخ','')}</div>`;
-  /* توقيع العميل: الرسم بيتطبع جوه الورقة، والصورة بتبقى مرفق في صفحة لوحدها */
+  /* توقيع العميل: الرسم بس اللي بيتطبع جوه الورقة تحت سشن وصف البلاغ، والصورة بتبقى مرفق في صفحة لوحدها */
   const signMode = r.sign && r.sign.d ? r.sign.m : '';
   const clientSign = signMode === 'draw'
-    ? `<div><b>توقيع العميل :</b>${line('الاسم', r.name)}<div class="wo-line"><b>التوقيع :</b><span><img src="${r.sign.d}" alt="توقيع العميل"></span></div>${line('التاريخ','')}</div>`
+    ? `<div class="wo-client-sign"><b>توقيع العميل :</b><img src="${r.sign.d}" alt="توقيع العميل"></div>`
     : '';
   const attach = r.sign && r.sign.d && signMode !== 'draw' ? `
     <div class="wo-attach">
@@ -3182,15 +3314,15 @@ function woHtml(r){
         <td><div class="wo-works">${w(0)}${w(4)}${w(1)}${w(5)}${w(2)}${w(6)}${w(3)}${w(7)}
           <div class="wo-other wo-chk"><i>${r.works.includes('أعمال أخرى') ? '✓' : ''}</i><div class="wo-line" style="flex:1"><b>أعمال أخرى :</b><span>${rlEsc(r.other)}</span></div></div></div></td></tr>
     </table>
-    <div class="wo-box"><div class="wo-lines">${rlEsc([r.desc, meaning].filter(Boolean).join('\n'))}</div></div>
+    <div class="wo-box"><div class="wo-lines">${rlEsc([r.desc, meaning].filter(Boolean).join('\n'))}</div></div>${clientSign}
     <table style="margin-top:2mm">
       <colgroup><col style="width:18%"><col style="width:12%"><col style="width:22%"><col style="width:9%"><col style="width:23%"><col style="width:16%"></colgroup>
-      <tr style="height:8mm"><th>اختبار الصلاحية</th><th>الضغط</th><th>الخامات المستخدمة</th><th>الكمية</th><th>رقم العداد</th><td>${rlEsc(r.meterNo)}${r.meterReal ? `<div class="wo-sub">في الطبيعة: ${rlEsc(r.meterReal)}</div>` : ''}</td></tr>
+      <tr style="height:8mm"><th>اختبار الصلاحية</th><th>الضغط</th><th>الخامات المستخدمة</th><th>الكمية</th><th>رقم العداد</th><td class="wo-meters"><div>${rlEsc(r.meterNo)}</div>${r.meterReal ? `<div class="wo-meter2"><span>في الطبيعة</span><b>${rlEsc(r.meterReal)}</b></div>` : ''}</td></tr>
       ${test}
     </table>
     <div class="wo-sec">ملاحظات</div>
     <div class="wo-notes"><div class="wo-lines">${rlEsc(r.notes)}</div></div>
-    <div class="wo-sign">${clientSign}${sign('مشرف الطوارئ')}${sign('مهندس الطوارئ')}</div>
+    <div class="wo-sign">${sign('مشرف الطوارئ')}${sign('مهندس الطوارئ')}</div>
     <div class="wo-foot"><div>رقم الاصدار : ١</div><div style="text-align:center">تاريخ الاصدار : ٢٠٢٢/٨</div><div></div></div>
   </div>${attach}`;
 }
@@ -3203,23 +3335,51 @@ function woBuild(id){
   const box = brEl('wo-print');
   box.innerHTML = woHtml(r);
   box.classList.add('wo-measure');
-  const sheet = box.firstElementChild;
-  const max = 278 * 96 / 25.4;
-  if(sheet.offsetHeight > max) sheet.style.zoom = max / sheet.offsetHeight;
+  woFit(box);
   box.classList.remove('wo-measure');
+  /* الصور (التوقيع) بتكبر بعد التحميل، فبنعيد القياس بعد ما تجهز */
+  Promise.all([...box.querySelectorAll('img')].map(im => im.decode().catch(() => {}))).then(() => {
+    box.classList.add('wo-measure');
+    woFit(box);
+    box.classList.remove('wo-measure');
+  });
   if(woOldTitle === null) woOldTitle = document.title;
   document.title = `أمر شغل الطوارئ - ${r.id}`;   /* اسم ملف الـ PDF */
   document.body.classList.add('wo-printing');
+  setPrintPage('portrait');
   return true;
+}
+/* بنصغر الورقة لو المحتوى أطول من صفحة A4 عشان تفضل صفحة واحدة */
+function woFit(box){
+  const sheet = box.firstElementChild;
+  if(!sheet) return;
+  const max = 278 * 96 / 25.4;
+  sheet.style.zoom = '';
+  if(sheet.offsetHeight > max) sheet.style.zoom = max / sheet.offsetHeight;
 }
 function woPrint(id){
   if(!woBuild(id)) return;
   const img = brEl('wo-print').querySelector('img');
   img.decode().catch(() => {}).then(() => window.print());
 }
+/* مقاس الورق وقت الطباعة: التقارير أفقية (A4 landscape)، وأمر الشغل طولي */
+var printPageEl = null, printPageMode = '';
+function setPrintPage(mode){
+  if(!printPageEl){ printPageEl = document.createElement('style'); document.head.appendChild(printPageEl); }
+  if(mode === printPageMode) return;
+  printPageMode = mode;
+  printPageEl.textContent = mode === 'landscape' ? '@page { size: A4 landscape; margin: 10mm; }'
+    : mode === 'portrait' ? '@page { size: A4 portrait; margin: 8mm 10mm; }' : '';
+}
+function printPageNow(){
+  return document.body.classList.contains('wo-printing') ? 'portrait'
+    : (currentPage === 'card-report' || currentPage === 'type-report') ? 'landscape' : '';
+}
+window.addEventListener('beforeprint', () => setPrintPage(printPageNow()));
 window.addEventListener('afterprint', () => {
   document.body.classList.remove('wo-printing');
   if(woOldTitle !== null){ document.title = woOldTitle; woOldTitle = null; }
+  setPrintPage(printPageNow());
 });
 
 /* ============ تقرير عدادات مسبق الدفع (بيانات توضيحية) ============ */
